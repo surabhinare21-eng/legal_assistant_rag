@@ -1,0 +1,31 @@
+# Web framework
+flask==3.0.0
+flask-cors==4.0.0
+gunicorn==21.2.0
+
+# Database
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+pgvector==0.2.4
+
+# PDF processing
+pypdf2==3.0.1
+pdfplumber==0.10.3
+pytesseract==0.3.10
+Pillow==10.4.0
+
+# ML / AI
+torch==2.2.2
+transformers==4.40.0
+sentence-transformers==3.0.0
+faiss-cpu==1.8.0
+
+# Voice / ASR
+openai-whisper==20231117
+soundfile==0.12.1
+
+# Utilities
+python-dotenv==1.0.0
+python-multipart==0.0.6
+numpy==1.26.4
+tqdm==4.66.1

@@ -1,0 +1,307 @@
+[2026-06-12 09:02:09 +0000] [131966] [INFO] Starting gunicorn 26.0.0
+[2026-06-12 09:02:09 +0000] [131966] [INFO] Listening at: http://127.0.0.1:5000 (131966)
+[2026-06-12 09:02:09 +0000] [131966] [INFO] Using worker: gthread
+[2026-06-12 09:02:09 +0000] [131967] [INFO] Booting worker with pid: 131967
+[2026-06-12 09:02:09 +0000] [131968] [INFO] Booting worker with pid: 131968
+[2026-06-12 09:02:10 +0000] [131966] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+[2026-06-12 09:02:10 +0000] [131968] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/arbiter.py", line 713, in spawn_worker
+    worker.init_process()
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/workers/gthread.py", line 243, in init_process
+    super().init_process()
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/workers/base.py", line 136, in init_process
+    self.load_wsgi()
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/workers/base.py", line 148, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/app/base.py", line 66, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/util.py", line 411, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/surabhi/legal_case_management/run.py", line 3, in <module>
+    app = create_app()
+          ^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/app/__init__.py", line 10, in create_app
+    from app.routes.upload    import upload_bp
+  File "/home/surabhi/legal_case_management/app/routes/upload.py", line 2, in <module>
+    from app.services.pdf_service import extract_text_from_pdf, chunk_text
+  File "/home/surabhi/legal_case_management/app/services/pdf_service.py", line 1, in <module>
+    import pdfplumber
+ModuleNotFoundError: No module named 'pdfplumber'
+[2026-06-12 09:02:10 +0000] [131967] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/arbiter.py", line 713, in spawn_worker
+    worker.init_process()
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/workers/gthread.py", line 243, in init_process
+    super().init_process()
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/workers/base.py", line 136, in init_process
+    self.load_wsgi()
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/workers/base.py", line 148, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/app/base.py", line 66, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/util.py", line 411, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/surabhi/legal_case_management/run.py", line 3, in <module>
+    app = create_app()
+          ^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/app/__init__.py", line 10, in create_app
+    from app.routes.upload    import upload_bp
+  File "/home/surabhi/legal_case_management/app/routes/upload.py", line 2, in <module>
+    from app.services.pdf_service import extract_text_from_pdf, chunk_text
+  File "/home/surabhi/legal_case_management/app/services/pdf_service.py", line 1, in <module>
+    import pdfplumber
+ModuleNotFoundError: No module named 'pdfplumber'
+[2026-06-12 09:02:10 +0000] [131967] [INFO] Worker exiting (pid: 131967)
+[2026-06-12 09:02:10 +0000] [131968] [INFO] Worker exiting (pid: 131968)
+[2026-06-12 09:02:10 +0000] [131966] [ERROR] Worker (pid:131967) exited with code 3.
+[2026-06-12 09:02:10 +0000] [131966] [ERROR] Worker (pid:131968) exited with code 3.
+[2026-06-12 09:02:47 +0000] [133269] [INFO] Starting gunicorn 26.0.0
+[2026-06-12 09:02:47 +0000] [133269] [INFO] Listening at: http://127.0.0.1:5000 (133269)
+[2026-06-12 09:02:47 +0000] [133269] [INFO] Using worker: gthread
+[2026-06-12 09:02:47 +0000] [133270] [INFO] Booting worker with pid: 133270
+[2026-06-12 09:02:47 +0000] [133271] [INFO] Booting worker with pid: 133271
+[2026-06-12 09:02:47 +0000] [133270] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/arbiter.py", line 713, in spawn_worker
+    worker.init_process()
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/workers/gthread.py", line 243, in init_process
+    super().init_process()
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/workers/base.py", line 136, in init_process
+    self.load_wsgi()
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/workers/base.py", line 148, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/app/base.py", line 66, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/util.py", line 411, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/surabhi/legal_case_management/run.py", line 3, in <module>
+    app = create_app()
+          ^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/app/__init__.py", line 10, in create_app
+    from app.routes.upload    import upload_bp
+  File "/home/surabhi/legal_case_management/app/routes/upload.py", line 2, in <module>
+    from app.services.pdf_service import extract_text_from_pdf, chunk_text
+  File "/home/surabhi/legal_case_management/app/services/pdf_service.py", line 1, in <module>
+    import pdfplumber
+ModuleNotFoundError: No module named 'pdfplumber'
+[2026-06-12 09:02:47 +0000] [133270] [INFO] Worker exiting (pid: 133270)
+[2026-06-12 09:02:47 +0000] [133269] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+[2026-06-12 09:02:47 +0000] [133271] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/arbiter.py", line 713, in spawn_worker
+    worker.init_process()
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/workers/gthread.py", line 243, in init_process
+    super().init_process()
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/workers/base.py", line 136, in init_process
+    self.load_wsgi()
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/workers/base.py", line 148, in load_wsgi
+    self.wsgi = self.app.wsgi()
+                ^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/app/base.py", line 66, in wsgi
+    self.callable = self.load()
+                    ^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+    return self.load_wsgiapp()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+    return util.import_app(self.app_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/gunicorn/util.py", line 411, in import_app
+    mod = importlib.import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/surabhi/legal_case_management/run.py", line 3, in <module>
+    app = create_app()
+          ^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/app/__init__.py", line 10, in create_app
+    from app.routes.upload    import upload_bp
+  File "/home/surabhi/legal_case_management/app/routes/upload.py", line 2, in <module>
+    from app.services.pdf_service import extract_text_from_pdf, chunk_text
+  File "/home/surabhi/legal_case_management/app/services/pdf_service.py", line 1, in <module>
+    import pdfplumber
+ModuleNotFoundError: No module named 'pdfplumber'
+[2026-06-12 09:02:47 +0000] [133271] [INFO] Worker exiting (pid: 133271)
+[2026-06-12 09:02:47 +0000] [133269] [ERROR] Worker (pid:133270) exited with code 3.
+[2026-06-12 09:02:47 +0000] [133269] [INFO] Worker (pid:133271) was sent SIGTERM!
+[2026-06-12 09:02:47 +0000] [133269] [ERROR] Shutting down: Master
+[2026-06-12 09:02:47 +0000] [133269] [ERROR] Reason: Worker failed to boot.
+[2026-06-12 09:41:54 +0000] [169529] [INFO] Starting gunicorn 26.0.0
+[2026-06-12 09:41:54 +0000] [169529] [INFO] Listening at: http://127.0.0.1:5000 (169529)
+[2026-06-12 09:41:54 +0000] [169529] [INFO] Using worker: gthread
+[2026-06-12 09:41:54 +0000] [169530] [INFO] Booting worker with pid: 169530
+[2026-06-12 09:41:54 +0000] [169531] [INFO] Booting worker with pid: 169531
+[2026-06-12 09:41:55 +0000] [169529] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+[2026-06-12 09:43:07 +0000] [169529] [INFO] Handling signal: int
+[2026-06-12 09:43:07 +0000] [169531] [INFO] Worker exiting (pid: 169531)
+[2026-06-12 09:43:07 +0000] [169530] [INFO] Worker exiting (pid: 169530)
+[2026-06-12 09:43:09 +0000] [169529] [WARNING] Worker (pid:169530) was sent SIGINT!
+[2026-06-12 09:43:09 +0000] [169529] [WARNING] Worker (pid:169531) was sent SIGINT!
+[2026-06-12 09:43:09 +0000] [169529] [INFO] Shutting down: Master
+[2026-06-12 09:43:53 +0000] [173771] [INFO] Starting gunicorn 26.0.0
+[2026-06-12 09:43:53 +0000] [173771] [INFO] Listening at: http://127.0.0.1:5000 (173771)
+[2026-06-12 09:43:53 +0000] [173771] [INFO] Using worker: gthread
+[2026-06-12 09:43:53 +0000] [173772] [INFO] Booting worker with pid: 173772
+[2026-06-12 09:43:53 +0000] [173773] [INFO] Booting worker with pid: 173773
+[2026-06-12 09:43:53 +0000] [173771] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+[2026-06-12 09:51:14 +0000] [173771] [INFO] Handling signal: int
+[2026-06-12 09:51:14 +0000] [173772] [INFO] Worker exiting (pid: 173772)
+[2026-06-12 09:51:14 +0000] [173773] [INFO] Worker exiting (pid: 173773)
+[2026-06-12 09:51:16 +0000] [173771] [WARNING] Worker (pid:173772) was sent SIGINT!
+[2026-06-12 09:51:16 +0000] [173771] [WARNING] Worker (pid:173773) was sent SIGINT!
+[2026-06-12 09:51:16 +0000] [173771] [INFO] Shutting down: Master
+[2026-06-12 09:51:28 +0000] [189879] [INFO] Starting gunicorn 26.0.0
+[2026-06-12 09:51:28 +0000] [189879] [INFO] Listening at: http://127.0.0.1:5000 (189879)
+[2026-06-12 09:51:28 +0000] [189879] [INFO] Using worker: gthread
+[2026-06-12 09:51:28 +0000] [189913] [INFO] Booting worker with pid: 189913
+[2026-06-12 09:51:28 +0000] [189914] [INFO] Booting worker with pid: 189914
+[2026-06-12 09:51:28 +0000] [189879] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+[2026-06-12 09:51:36 +0000] [189879] [INFO] Handling signal: int
+[2026-06-12 09:51:36 +0000] [189913] [INFO] Worker exiting (pid: 189913)
+[2026-06-12 09:51:36 +0000] [189914] [INFO] Worker exiting (pid: 189914)
+[2026-06-12 09:51:37 +0000] [189879] [INFO] Shutting down: Master
+[2026-06-12 09:52:55 +0000] [193105] [INFO] Starting gunicorn 26.0.0
+[2026-06-12 09:52:55 +0000] [193105] [INFO] Listening at: http://127.0.0.1:5000 (193105)
+[2026-06-12 09:52:55 +0000] [193105] [INFO] Using worker: gthread
+[2026-06-12 09:52:55 +0000] [193106] [INFO] Booting worker with pid: 193106
+[2026-06-12 09:52:55 +0000] [193107] [INFO] Booting worker with pid: 193107
+[2026-06-12 09:52:55 +0000] [193105] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+[2026-06-12 10:00:23 +0000] [193105] [INFO] Handling signal: int
+[2026-06-12 10:00:23 +0000] [193106] [INFO] Worker exiting (pid: 193106)
+[2026-06-12 10:00:23 +0000] [193107] [INFO] Worker exiting (pid: 193107)
+[2026-06-12 10:00:24 +0000] [193105] [WARNING] Worker (pid:193106) was sent SIGINT!
+[2026-06-12 10:00:24 +0000] [193105] [WARNING] Worker (pid:193107) was sent SIGINT!
+[2026-06-12 10:00:24 +0000] [193105] [INFO] Shutting down: Master
+[2026-06-12 10:00:56 +0000] [202073] [INFO] Starting gunicorn 26.0.0
+[2026-06-12 10:00:56 +0000] [202073] [INFO] Listening at: http://127.0.0.1:5000 (202073)
+[2026-06-12 10:00:56 +0000] [202073] [INFO] Using worker: gthread
+[2026-06-12 10:00:56 +0000] [202106] [INFO] Booting worker with pid: 202106
+[2026-06-12 10:00:56 +0000] [202108] [INFO] Booting worker with pid: 202108
+[2026-06-12 10:00:56 +0000] [202073] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+[2026-06-12 10:02:45 +0000] [202073] [INFO] Handling signal: int
+[2026-06-12 10:02:45 +0000] [202108] [INFO] Worker exiting (pid: 202108)
+[2026-06-12 10:02:45 +0000] [202106] [INFO] Worker exiting (pid: 202106)
+[2026-06-12 10:02:45 +0000] [202073] [WARNING] Worker (pid:202106) was sent SIGINT!
+[2026-06-12 10:02:45 +0000] [202073] [WARNING] Worker (pid:202108) was sent SIGINT!
+[2026-06-12 10:02:46 +0000] [202073] [INFO] Shutting down: Master
+[2026-06-12 10:08:00 +0000] [217249] [INFO] Starting gunicorn 26.0.0
+[2026-06-12 10:08:00 +0000] [217249] [INFO] Listening at: http://127.0.0.1:5000 (217249)
+[2026-06-12 10:08:00 +0000] [217249] [INFO] Using worker: gthread
+[2026-06-12 10:08:00 +0000] [217790] [INFO] Booting worker with pid: 217790
+[2026-06-12 10:08:00 +0000] [217791] [INFO] Booting worker with pid: 217791
+[2026-06-12 10:08:00 +0000] [217249] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+[2026-06-12 10:14:19,246] ERROR in app: Exception on /api/upload [POST]
+Traceback (most recent call last):
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/flask_cors/extension.py", line 206, in wrapped_function
+    return cors_after_request(app_any.make_response(f(*args, **kwargs)))
+                                                    ^^^^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/venv/lib/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/surabhi/legal_case_management/app/routes/upload.py", line 21, in upload_document
+    os.makedirs(upload_dir, exist_ok=True)
+  File "<frozen os>", line 215, in makedirs
+  File "<frozen os>", line 215, in makedirs
+  File "<frozen os>", line 225, in makedirs
+PermissionError: [Errno 13] Permission denied: '/home/$USER'
+[2026-06-12 10:17:36 +0000] [217249] [INFO] Handling signal: int
+[2026-06-12 10:17:36 +0000] [217791] [INFO] Worker exiting (pid: 217791)
+[2026-06-12 10:17:36 +0000] [217790] [INFO] Worker exiting (pid: 217790)
+[2026-06-12 10:17:40 +0000] [217249] [WARNING] Worker (pid:217790) was sent SIGINT!
+[2026-06-12 10:17:40 +0000] [217249] [WARNING] Worker (pid:217791) was sent SIGINT!
+[2026-06-12 10:17:40 +0000] [217249] [INFO] Shutting down: Master
+[2026-06-13 04:07:35 +0000] [5258] [INFO] Starting gunicorn 26.0.0
+[2026-06-13 04:07:35 +0000] [5258] [INFO] Listening at: http://127.0.0.1:5000 (5258)
+[2026-06-13 04:07:35 +0000] [5258] [INFO] Using worker: gthread
+[2026-06-13 04:07:35 +0000] [5756] [INFO] Booting worker with pid: 5756
+[2026-06-13 04:07:35 +0000] [5766] [INFO] Booting worker with pid: 5766
+[2026-06-13 04:07:36 +0000] [5258] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+[2026-06-13 04:09:02 +0000] [5258] [INFO] Handling signal: int
+[2026-06-13 04:09:02 +0000] [5756] [INFO] Worker exiting (pid: 5756)
+[2026-06-13 04:09:02 +0000] [5766] [INFO] Worker exiting (pid: 5766)
+[2026-06-13 04:09:03 +0000] [5258] [WARNING] Worker (pid:5756) was sent SIGINT!
+[2026-06-13 04:09:03 +0000] [5258] [WARNING] Worker (pid:5766) was sent SIGINT!
+[2026-06-13 04:09:03 +0000] [5258] [INFO] Shutting down: Master
+[2026-06-17 10:09:25 +0000] [22780] [INFO] Starting gunicorn 26.0.0
+[2026-06-17 10:09:25 +0000] [22780] [INFO] Listening at: http://127.0.0.1:5000 (22780)
+[2026-06-17 10:09:25 +0000] [22780] [INFO] Using worker: gthread
+[2026-06-17 10:09:25 +0000] [23396] [INFO] Booting worker with pid: 23396
+[2026-06-17 10:09:25 +0000] [23398] [INFO] Booting worker with pid: 23398
+[2026-06-17 10:09:25 +0000] [22780] [INFO] Control socket listening at /run/user/1000/gunicorn.ctl
+[2026-06-17 10:09:50 +0000] [22780] [INFO] Handling signal: int
+[2026-06-17 10:09:50 +0000] [23398] [INFO] Worker exiting (pid: 23398)
+[2026-06-17 10:09:50 +0000] [23396] [INFO] Worker exiting (pid: 23396)
+[2026-06-17 10:09:52 +0000] [22780] [WARNING] Worker (pid:23396) was sent SIGINT!
+[2026-06-17 10:09:52 +0000] [22780] [WARNING] Worker (pid:23398) was sent SIGINT!
+[2026-06-17 10:09:52 +0000] [22780] [INFO] Shutting down: Master
